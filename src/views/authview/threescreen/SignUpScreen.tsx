@@ -16,7 +16,7 @@ import Feather from "react-native-vector-icons/Feather";
 import { api } from "../../../utils/api";
 import { AuthContext } from "../../../context/authContext";
 import Recaptcha, { RecaptchaHandles } from "react-native-recaptcha-that-works";
-import jwtDecode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import { jwtTokenType } from "../../../types/user";
 import hash from "hash.js";
 import MetahkgLogo from "../../../components/Metahkglogo";
@@ -66,7 +66,7 @@ const SignInScreen = (props: { navigation: any }) => {
       const { username, password, email, rtoken, sex } = state;
       if (!sex) return;
       api
-        .usersRegister({
+        .authRegister({
           name: username,
           pwd: hash.sha256().update(password).digest("hex"),
           email,
@@ -90,7 +90,7 @@ const SignInScreen = (props: { navigation: any }) => {
                 onPress: () => {
                   setLoading(true);
                   api
-                    .usersLogin({
+                    .authLogin({
                       name: username,
                       pwd: hash.sha256().update(password).digest("hex"),
                     })

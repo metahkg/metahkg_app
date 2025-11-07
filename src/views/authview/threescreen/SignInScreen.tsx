@@ -14,7 +14,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Feather from "react-native-vector-icons/Feather";
 import hash from "hash.js";
 import { useTheme } from "@react-navigation/native";
-import jwtDecode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import { api } from "../../../utils/api";
 import { AuthContext } from "../../../context/authContext";
 import { jwtTokenType } from "../../../types/user";
@@ -90,7 +90,7 @@ const SignInScreen = (props: { navigation: any }) => {
       );*/
     setLoading(true);
     api
-      .usersLogin(values)
+      .authLogin(values)
       .then((data) => {
         setLoading(false);
         const { token } = data;
