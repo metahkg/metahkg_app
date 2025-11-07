@@ -94,7 +94,11 @@ const CreatePost = () => {
         onSubmit={async (values, { setStatus, resetForm }) => {
           setIsLoading(true);
           try {
-            await api.threadCreate(values);
+            await api.threadCreate({
+              ...values,
+              comment: { type: "html", html: values.comment },
+              captchaToken: values.rtoken,
+            });
             // @ts-ignore
             resetForm({ ...values, type: "text" });
             setMessage("Successfully Created!");
@@ -111,16 +115,16 @@ const CreatePost = () => {
           title: Yup.string()
             .required("Required")
             .max(100, "Must be at most 100 characters long"),
-          text: Yup.string().when("type", {
-            is: "text",
-            then: Yup.string()
-              .required("Required")
-              .min(4, "Must be at least 4 characters long"),
-          }),
-          url: Yup.string().when("type", {
-            is: "link",
-            then: Yup.string().required("Required").url("Invalid Url"),
-          }),
+          text: Yup.string().when("type", ([type], schema) =>
+            type === "text"
+              ? schema.required("Required").min(4, "Must be at least 4 characters long")
+              : schema
+          ),
+          url: Yup.string().when("type", ([type], schema) =>
+            type === "link"
+              ? schema.required("Required").url("Invalid Url")
+              : schema
+          ),
         })}
       >
         {({

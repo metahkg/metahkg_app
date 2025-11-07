@@ -30,10 +30,12 @@ import {
   RichEditor,
   RichToolbar,
 } from "react-native-pell-rich-editor";
-import { XMath } from "@wxik/core";
 import { EmojiView } from "./emoji";
 import { useContext } from "react";
 import { ThemeContext } from "../../context/themeSwichContext";
+
+// Utility function to replace XMath.random
+const randomInt = (max: number) => Math.floor(Math.random() * (max + 1));
 
 const imageList = [
   "https://img.lesmao.vip/k/h256/R/MeiTu/1293.jpg",
@@ -168,7 +170,7 @@ export function TextEditor(props: {
   const handleFontSize = useCallback(() => {
     // 1=  10px, 2 = 13px, 3 = 16px, 4 = 18px, 5 = 24px, 6 = 32px, 7 = 48px;
     const size = [1, 2, 3, 4, 5, 6, 7];
-    richText.current?.setFontSize(size[XMath.random(size.length - 1)]);
+    richText.current?.setFontSize(size[randomInt(size.length - 1)]);
   }, []);
 
   const handleForeColor = useCallback(() => {
@@ -201,7 +203,7 @@ export function TextEditor(props: {
     switch (type) {
       case "ImgClick":
         richText.current?.commandDOM(
-          `$('#${id}').src="${imageList[XMath.random(imageList.length - 1)]}"`
+          `$('#${id}').src="${imageList[randomInt(imageList.length - 1)]}"`
         );
         break;
       case "TitleClick":
@@ -209,7 +211,7 @@ export function TextEditor(props: {
 
         // command: $ = document.querySelector
         richText.current?.commandDOM(
-          `$('#${id}').style.color='${color[XMath.random(color.length - 1)]}'`
+          `$('#${id}').style.color='${color[randomInt(color.length - 1)]}'`
         );
         break;
       case "SwitchImage":

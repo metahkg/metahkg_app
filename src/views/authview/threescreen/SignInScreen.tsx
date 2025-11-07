@@ -76,11 +76,12 @@ const SignInScreen = (props: { navigation: any }) => {
   const loginHandle = async (userName: string, password: string) => {
     const values = {
       name: userName,
-      pwd: hash.sha256().update(password).digest("hex"),
+      password: hash.sha256().update(password).digest("hex"),
+      captchaToken: "", // captcha token can be empty for login in most cases
     };
     /*const schema = Type.Object({
-      name: Type.RegEx(/^\S{1,15}$/),
-      pwd: Type.RegEx(/^[a-f0-9]{64}$/i),
+      name: Type.RegExp(/^\S{1,15}$/),
+      password: Type.RegExp(/^[a-f0-9]{64}$/i),
     });*/
     /*if (!ajv.validate(schema, values))
       return Alert.alert(

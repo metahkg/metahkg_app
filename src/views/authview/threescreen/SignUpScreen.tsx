@@ -28,7 +28,7 @@ import { ThemeContext } from "../../../context/themeSwichContext";
 import { styles } from "./styles/signup.styles";
 import { Type } from "@sinclair/typebox";
 import { ajv } from "../../../utils/ajv";
-import { UserSex } from "@metahkg/api";
+import { Sex } from "@metahkg/api";
 
 const SignInScreen = (props: { navigation: any }) => {
   const { navigation } = props;
@@ -40,7 +40,7 @@ const SignInScreen = (props: { navigation: any }) => {
     password: string;
     email: string;
     rtoken: string;
-    sex: UserSex | null,
+    sex: Sex | null,
     check_usernameChange: boolean;
     check_emailChange: boolean;
     secureTextEntry: boolean;
@@ -68,9 +68,9 @@ const SignInScreen = (props: { navigation: any }) => {
       api
         .authRegister({
           name: username,
-          pwd: hash.sha256().update(password).digest("hex"),
+          password: hash.sha256().update(password).digest("hex"),
           email,
-          rtoken,
+          captchaToken: rtoken,
           sex,
         })
         .then(() => {
@@ -92,7 +92,8 @@ const SignInScreen = (props: { navigation: any }) => {
                   api
                     .authLogin({
                       name: username,
-                      pwd: hash.sha256().update(password).digest("hex"),
+                      password: hash.sha256().update(password).digest("hex"),
+                      captchaToken: "", // No captcha needed after registration
                     })
                     .then((data) => {
                       setLoading(false);
@@ -299,10 +300,10 @@ const SignInScreen = (props: { navigation: any }) => {
                 style={styles.signIn}
                 onPress={() => {
                   const schema = Type.Object({
-                    username: Type.RegEx(/^\S{1,15}$/),
+                    username: Type.RegExp(/^\S{1,15}$/),
                     email: Type.String({ format: "email" }),
                     sex: Type.Union([Type.Literal("M"), Type.Literal("F")]),
-                    password: Type.RegEx(/^\S{8,}$/),
+                    password: Type.RegExp(/^\S{8,}$/),
                   });
                   if (!ajv.validate(schema, state))
                     return Alert.alert(

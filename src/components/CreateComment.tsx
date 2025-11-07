@@ -36,8 +36,8 @@ const CreateComment = (props: {
     if (comment && createComment && rtoken) {
       api
         .commentCreate(postId, {
-          comment: `<p>${comment}</p>`,
-          rtoken,
+          comment: { type: "html", html: `<p>${comment}</p>` },
+          captchaToken: rtoken,
         })
         .then(() => {
           setComment("");
