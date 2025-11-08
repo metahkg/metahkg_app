@@ -19,8 +19,8 @@ const CommentReply = (props: { navigation: any; route: any }) => {
     if (createComment && rtoken) {
       api
         .commentCreate(route.params.postId,{
-          comment,
-          rtoken,
+          comment: { type: "html", html: comment },
+          captchaToken: rtoken,
         })
         .then(() => {
           navigation.goBack();

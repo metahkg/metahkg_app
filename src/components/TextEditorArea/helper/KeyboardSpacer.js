@@ -3,7 +3,6 @@
  */
 import React, { PureComponent } from "react";
 import {
-  DeviceInfo,
   Dimensions,
   Keyboard,
   LayoutAnimation,
@@ -42,15 +41,9 @@ const defaultAnimation = {
   },
 };
 
-type Props = {
-  topSpacing: number,
-  onToggle: () => void,
-  style: Object,
-};
-
-class KeyboardSpacer extends PureComponent<Actions> {
+class KeyboardSpacer extends PureComponent {
   static defaultProps = {
-    topSpacing: DeviceInfo.isIPhoneX_deprecated ? -34 : 0,
+    topSpacing: 0,
     onToggle: () => null,
   };
 

@@ -26,20 +26,25 @@ const Button = (props: {
 
 const styles = StyleSheet.create({
   button: {
-    height: 50,
+    height: 56,
     margin: 10,
     justifyContent: "center",
-    borderRadius: 999,
+    borderRadius: 14,
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    elevation: 4,
+    elevation: 6,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   buttonText: {
-    fontWeight: "bold",
-    fontSize: 18,
+    fontWeight: "700",
+    fontSize: 17,
     textAlign: "center",
     marginLeft: 10,
+    letterSpacing: 0.5,
   },
 });
 
